@@ -1,0 +1,17 @@
+<div id="room-id" data-room-id="<%= @single_room&.id %>"></div>
+<div id="messages">
+  <%= render @messages if @messages %>
+</div>
+<div class="message-form-container">
+  <%= form_with(model: [@single_room, @message], remote: true, class: "message-form") do |f| %>
+    <%= f.text_field :content, id: 'chat-text', placeholder: 'Type a message...', autocomplete: 'off' %>
+    <%= f.button type: 'submit', class: 'btn-send', data: { disable_with: false } do %>
+      <i class="fas fa-paper-plane"></i>
+    <% end %>
+  <% end %>
+</div>
+
+<%= render 'layouts/actioncable_script' %>
+
+
+

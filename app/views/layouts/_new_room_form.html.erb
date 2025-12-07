@@ -1,0 +1,6 @@
+<div class="new-room-form">
+  <%= form_with(model: @room, remote: true) do |f| %>
+    <%= f.text_field :name, placeholder: 'New channel name...', autocomplete: 'off' %>
+    <%= f.submit 'Create Channel', data: { disable_with: false } %>
+  <% end %>
+</div>

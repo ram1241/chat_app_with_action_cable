@@ -1,0 +1,19 @@
+<div class="user-item" style="display: flex; justify-content: space-between; align-items: center;">
+  <%= link_to user_path(user), style: "flex: 1; text-decoration: none; color: inherit;" do %>
+    <i class="fas fa-user-circle" style="margin-right: 8px;"></i><%= user.username %>
+  <% end %>
+  <% if current_user %>
+    <% room_name = "private_#{[user.id, current_user.id].sort.join('_')}" %>
+    <% private_room = Room.find_by(name: room_name) %>
+    <% if private_room %>
+      <div style="display: flex; gap: 5px;">
+        <%= link_to edit_room_path(private_room), style: "color: #999; font-size: 12px; padding: 5px;" do %>
+          <i class="fas fa-edit"></i>
+        <% end %>
+        <%= button_to room_path(private_room), method: :delete, data: { confirm: 'Delete this conversation?' }, style: "background: none; border: none; color: #999; font-size: 12px; padding: 5px; cursor: pointer;" do %>
+          <i class="fas fa-trash"></i>
+        <% end %>
+      </div>
+    <% end %>
+  <% end %>
+</div>

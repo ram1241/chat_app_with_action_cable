@@ -1,0 +1,15 @@
+<div style="max-width: 500px; margin: 50px auto; padding: 20px;">
+  <h2 style="margin-bottom: 20px;">Edit Room Name</h2>
+  
+  <%= form_with(model: @room, local: true) do |f| %>
+    <div style="margin-bottom: 15px;">
+      <%= f.label :name, "Room Name", style: "display: block; margin-bottom: 5px; font-weight: 600;" %>
+      <%= f.text_field :name, style: "width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px; font-size: 16px;" %>
+    </div>
+    
+    <div style="display: flex; gap: 10px;">
+      <%= f.submit "Update Room", style: "background: #4A90E2; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; font-size: 16px;" %>
+      <%= link_to "Cancel", @room, style: "background: #ddd; color: #333; padding: 10px 20px; border-radius: 5px; text-decoration: none; display: inline-block;" %>
+    </div>
+  <% end %>
+</div>

@@ -1,0 +1,63 @@
+<script>
+(function() {
+  let subscription = null;
+  let cable = null;
+  const currentUserId = '<%= current_user&.id %>';
+  
+  function scrollToBottom() {
+    const messagesDiv = document.getElementById('messages');
+    if (messagesDiv) messagesDiv.scrollTop = messagesDiv.scrollHeight;
+  }
+  
+  function setupCable() {
+    const roomElement = document.getElementById('room-id');
+    if (!roomElement) return;
+    if (typeof ActionCable === 'undefined') return;
+    
+    const roomId = roomElement.getAttribute('data-room-id');
+    if (subscription && subscription.identifier.includes(roomId)) return;
+    
+    if (subscription) subscription.unsubscribe();
+    if (!cable) cable = ActionCable.createConsumer();
+    
+    subscription = cable.subscriptions.create({ channel: "RoomChannel", room_id: roomId }, {
+      received(data) {
+        const messagesDiv = document.getElementById('messages');
+        if (messagesDiv) {
+          messagesDiv.insertAdjacentHTML('beforeend', data);
+          const lastMessage = messagesDiv.lastElementChild;
+          if (lastMessage && lastMessage.dataset.userId === currentUserId) {
+            lastMessage.classList.add('own');
+            const nameEl = lastMessage.querySelector('.message-name');
+            if (nameEl) nameEl.style.display = 'none';
+            const actionsEl = lastMessage.querySelector('.message-actions');
+            if (actionsEl) actionsEl.style.display = 'none';
+          } else if (lastMessage) {
+            const actionsEl = lastMessage.querySelector('.message-actions');
+            if (actionsEl) actionsEl.remove();
+          }
+          scrollToBottom();
+        }
+      }
+    });
+    
+    document.querySelectorAll('.message-wrapper').forEach(msg => {
+      if (msg.dataset.userId === currentUserId) {
+        msg.classList.add('own');
+        const nameEl = msg.querySelector('.message-name');
+        if (nameEl) nameEl.style.display = 'none';
+        const actionsEl = msg.querySelector('.message-actions');
+        if (actionsEl) actionsEl.style.display = 'none';
+      } else {
+        const actionsEl = msg.querySelector('.message-actions');
+        if (actionsEl) actionsEl.remove();
+      }
+    });
+    
+    scrollToBottom();
+  }
+  
+  document.addEventListener('DOMContentLoaded', setupCable);
+  document.addEventListener('turbo:load', setupCable);
+})();
+</script>

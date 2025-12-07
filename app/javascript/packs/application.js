@@ -1,0 +1,1 @@
+// Application JavaScript - ActionCable handled via inline script

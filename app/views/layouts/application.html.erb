@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChatApp - Real-time Messaging</title>
+    <%= action_cable_meta_tag %>
+    <%= csrf_meta_tags %>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <%= stylesheet_link_tag 'application', media: 'all', 'data-turbo-track': 'reload' %>
+    <script src="https://unpkg.com/@rails/actioncable@7.0.0/app/assets/javascripts/action_cable.js"></script>
+    <%= javascript_pack_tag 'application', 'data-turbo-track': 'reload' %>
+  </head>
+
+  <body>
+    <% if user_signed_in? %>
+      <nav class="chat-navbar">
+        <h3><i class="fas fa-comments"></i> ChatApp</h3>
+        <div>
+          <span style="margin-right: 15px;"><i class="fas fa-user-circle"></i> <%= current_user.email %></span>
+          <%= link_to '<i class="fas fa-cog"></i> Settings'.html_safe, edit_user_registration_path %>
+          <%= button_to destroy_user_session_path, method: :delete, style: 'background: none; border: none; color: white; cursor: pointer; padding: 8px 16px; border-radius: 20px; transition: background 0.3s;' do %>
+            <i class="fas fa-sign-out-alt"></i> Logout
+          <% end %>
+        </div>
+      </nav>
+    <% else %>
+      <nav class="chat-navbar">
+        <h3><i class="fas fa-comments"></i> ChatApp</h3>
+        <div>
+          <%= link_to '<i class="fas fa-user-plus"></i> Sign up'.html_safe, new_user_registration_path %>
+          <%= link_to '<i class="fas fa-sign-in-alt"></i> Login'.html_safe, new_user_session_path %>
+        </div>
+      </nav>
+    <% end %>
+    <%= yield %>
+  </body>
+</html>

@@ -1,0 +1,6 @@
+<% if @single_room %>
+  <div id="room-id" data-room-id="<%= @single_room.id %>"></div>
+  <div id="messages">
+    <%= render @messages if @messages %>
+  </div>
+<% end %>

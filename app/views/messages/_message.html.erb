@@ -1,0 +1,16 @@
+<div class="message-wrapper" data-user-id="<%= message.user.id %>" data-message-id="<%= message.id %>">
+  <% unless message.room.is_private %>
+    <div class="message-name"><%= message.user.username %></div>
+  <% end %>
+  <div class="message-bubble">
+    <%= message.content %>
+    <div class="message-actions" style="display: none; margin-top: 5px;">
+      <%= link_to edit_room_message_path(message.room, message), style: "color: #fff; opacity: 0.8; font-size: 12px; margin-right: 10px; text-decoration: none;" do %>
+        <i class="fas fa-edit"></i> Edit
+      <% end %>
+      <%= button_to room_message_path(message.room, message), method: :delete, data: { confirm: 'Delete this message?' }, style: "background: none; border: none; color: #fff; opacity: 0.8; font-size: 12px; cursor: pointer; padding: 0;" do %>
+        <i class="fas fa-trash"></i> Delete
+      <% end %>
+    </div>
+  </div>
+</div>

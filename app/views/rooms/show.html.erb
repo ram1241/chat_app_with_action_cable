@@ -1,0 +1,9 @@
+<div id="room-id" data-room-id="<%= @single_room.id %>"></div>
+<h1><%= @single_room.name %></h1>
+<div id="messages">
+  <%= render @messages %>
+</div>
+<%= form_with model: [@single_room, Message.new], local: false, id: 'message-form' do |form| %>
+  <%= form.text_area :content, id: 'message-input', data: { user_id: current_user.id } %>
+  <%= form.submit 'Send', id: 'send-button' %>
+<% end %>

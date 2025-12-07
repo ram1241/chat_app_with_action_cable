@@ -1,0 +1,8 @@
+<div class="room-item" style="display: flex; justify-content: space-between; align-items: center;">
+  <%= link_to room, style: "flex: 1;" do %>
+    <i class="fas fa-hashtag" style="margin-right: 8px;"></i><%= room.name %>
+  <% end %>
+  <%= link_to edit_room_path(room), style: "color: #999; font-size: 12px; padding: 5px;" do %>
+    <i class="fas fa-edit"></i>
+  <% end %>
+</div>
